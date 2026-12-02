@@ -5,7 +5,7 @@ title: 'From Tasks to Programs: How Stride Organizes Work'
 tags: ["AI", "Agile", "Continuous Delivery"]
 author: cheezy
 slug: 'stride-hierarchy'
-description: "Tasks, Goals, Boards, Workspaces, Targets and Programs: how Stride organizes work from a single unit of work up to a launch that spans many teams, and how its estimates come from the work you have actually finished."
+description: "Tasks, Goals, Boards, Workspaces, Targets and Programs: how Stride organizes work from one task up to a launch across teams, with estimates from finished work."
 ---
 
 When I started building [Stride](https://stridelikeaboss.com) it was a kanban board, and the only thing on the board was a Task. That was enough while I was one developer working with a couple of AI agents. It stopped being enough the moment the questions changed from "what is the agent working on?" to "will the web release be ready by the middle of January?" and then "will the whole launch land on time?"
@@ -18,7 +18,7 @@ There are really two stacks in that picture. The first is about _where work live
 
 ## Tasks
 
-A Task is one unit of work. It is the thing an agent claims, implements and hands back for review. I have written about [what goes into a Task](https://cheezyworld.ca/post/what-is-a-task/) before, so I won't repeat it all here. The short version is that a Stride Task carries much more than a title: the key files to change, the patterns to follow, the pitfalls to avoid, acceptance criteria, and a testing strategy. That detail is what lets an agent start working with context instead of spending hours rediscovering it.
+A Task is one unit of work. It is the thing an agent claims, implements and hands back for review. I have written about [what goes into a Task](/post/what-is-a-task/) before, so I won't repeat it all here. The short version is that a Stride Task carries much more than a title: the key files to change, the patterns to follow, the pitfalls to avoid, acceptance criteria, and a testing strategy. That detail is what lets an agent start working with context instead of spending hours rediscovering it.
 
 A Task is either _work_ (something new) or a _defect_ (something broken). Either way, it should be small enough to finish in one sitting.
 
@@ -71,14 +71,18 @@ Every Target has one of four statuses:
 
 The part of Targets I'm most pleased with is the estimate, because nobody has to guess it.
 
-Stride already knows how long Tasks take. Every completed Task has a time it was created and a time it was finished. For a Target, Stride takes the completed Tasks on the Boards behind its Goals and finds the **median time from creation to completion**. Then it multiplies that by the **number of Tasks still left to do** across the Target's Goals, and adds the result to today. That is the estimated completion date.
+Stride already knows how much work its teams finish. Every night it counts how many Tasks were completed on each Board that day. To estimate a Target, it takes the Boards behind the Target's Goals and their daily counts for the last 90 days, and runs a **Monte Carlo simulation**. The simulation plays out the future one day at a time. For each simulated day, it picks one of those 90 real days at random and assumes the teams finish that many Tasks again. When the simulated work runs out, that simulated future has a finish date.
 
-Here is how that works with the numbers in the screenshots. On these Boards the median Task takes two days.
+One possible future isn't a forecast, so Stride plays out 1,000 of them. Some are lucky and some aren't. The estimate is the date by which **85 of every 100** simulated futures are finished. That is the estimated completion date.
 
-- **Web Release** has 3 Tasks left. 3 × 2 days is 6 days, so from December 1 the estimate is **December 7**, well before its January 15 date. It is on track.
-- **Partner API v2** has 12 Tasks left. 12 × 2 days is 24 days, so the estimate is **December 25**. Its date is December 20, so Stride marks the estimate **Slipped** and the Target **At-risk**.
+Working from real days keeps the real variation in: the days nobody finished anything, and the days three agents finished at once. And because Stride counts Tasks finished per day rather than how long each one took, it sees work done in parallel. A Board where many agents work at the same time gets a forecast that reflects that.
 
-Nobody typed in an estimate, a velocity or a story point. The estimate moves every time a Task is finished. If the team speeds up, it gets earlier. If new Tasks are added to a Goal, it gets later. And if the Boards have no finished Tasks yet, Stride shows no estimate at all rather than inventing one.
+Here is how it works with some numbers. Suppose that over the last 90 days these teams finished nothing on 45 days, one Task on 30 days, two on 12 and three on 3. That is 63 Tasks in 90 days, about 0.7 a day.
+
+- **Web Release** has 3 Tasks left. Starting from December 1, 85 of every 100 simulated futures finish by **December 7**, well before its January 15 date. It is on track.
+- **Partner API v2** has 12 Tasks left. 85 of every 100 simulated futures finish by **December 23**. Its date is December 20, so Stride marks the estimate **Slipped** and the Target **At-risk**.
+
+Nobody typed in an estimate, a velocity or a story point. Stride runs the forecast again a minute after a Task in the Target is finished, and every hour in any case. If the team speeds up, the estimate gets earlier. If new Tasks are added to a Goal, it gets later. And if the Boards haven't finished any Tasks in the last 90 days, Stride shows no estimate at all rather than inventing one.
 
 A Target can also be **At-risk** before the estimate slips. Stride compares the share of work that is done with the share of time that has passed since the Target was created. If the work trails the calendar by more than 15 percentage points, the Target is at risk even when the estimate still looks fine.
 
@@ -90,7 +94,7 @@ The last level is for the biggest efforts. A launch often needs several Targets 
 
 ![The Mobile Launch Program with its three Targets and a pooled estimate of January 2](/img/hierarchy-program.png)
 
-A Program doesn't hold Goals or Tasks of its own. Its numbers come from every Goal of every Target in it, pooled together as if they were one large Target. That pooling matters. Look at the Mobile Launch Program above: Web Release, iOS Release and Android Release each estimate to finish in December, yet the Program estimates **January 2**. That isn't a bug. Each Target on its own looks fine, but the same teams have 16 Tasks left across all three, and 16 Tasks at two days each is 32 days. A Program shows you the total you would otherwise have to add up in your head.
+A Program doesn't hold Goals or Tasks of its own. Its numbers come from every Goal of every Target in it, pooled together as if they were one large Target: each Board's daily counts are used once, and all the remaining work is added up. That pooling matters. Take the Mobile Launch Program, whose three releases are built by the same teams, with the same history as above. On their own, Web Release estimates December 7, Android Release December 11 and iOS Release December 16. But each of those forecasts assumes the teams work on that release alone. Together the three have 16 Tasks left, and 85 of every 100 simulated futures finish them by **December 30**. That isn't a bug. Each Target on its own looks fine, but the releases compete for the same people. A Program shows you the total you would otherwise have to work out in your head.
 
 A Target can be in only one Program at a time, so its work is never counted twice. And Programs don't nest: a Program holds Targets and nothing else, which keeps the hierarchy easy to reason about.
 
