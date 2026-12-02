@@ -1,5 +1,15 @@
 # Hugo build output; Cloudflare builds its own
-/public/
+/public/about
+/public/categories
+/public/css
+/public/page
+/public/js
+/public/pagefind
+/public search
+/public/tags
+/public/webfonts
+/public/post
+/public/_pagefind
 
 /node_modules/
 /.claude/settings.local.json
