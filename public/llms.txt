@@ -6,6 +6,8 @@ This is the blog of Jeff 'Cheezy' Morgan, who writes about building software wit
 
 ## Stride
 
+- [Stride for iPhone and iPad: Keep Your Agents Working From Anywhere](http://localhost:1313/post/stride-ios-app/): The Stride app for iPhone and iPad is in the App Store. It tells you when an agent is waiting on you, lets you review its work and approve it with Face ID, and keeps your Ready column full. With continuous mode, your agents keep working while you're away from your desk.
+- [Decide How Long Archived Tasks Stay, and Hold What a Matter Needs](http://localhost:1313/post/retention-and-legal-holds/): Org-admins can now set how long archived tasks are kept and place legal holds that stop held boards from being deleted until a matter is over and released.
 - [Why the Stride Workflow works so well](http://localhost:1313/post/why-the-stride-workflow-works/): Why the Stride workflow works for teams building software with AI agents: rich tasks, enforced quality gates, targeted human review and clear insight.
 - [Send Your Audit Log to Your Security Tools](http://localhost:1313/post/audit-log-streaming/): Stride streams your Organization's audit log to Splunk, Datadog or any HTTPS endpoint, and adds signed exports for your auditors.
 - [Attach the Screenshot, Not a Description of It](http://localhost:1313/post/attachments/): Stride 3.1.0 lets you attach screenshots, logs and specs to tasks and comments, so people and agents have the evidence where the work happens.
@@ -46,7 +48,8 @@ This is the blog of Jeff 'Cheezy' Morgan, who writes about building software wit
 
 ## AI-driven development
 
-- [From Tasks to Programs: How Stride Organizes Work](http://localhost:1313/post/stride-hierarchy/): Tasks, Goals, Boards, Workspaces, Targets and Programs: how Stride organizes work from a single unit of work up to a launch that spans many teams, and how its estimates come from the work you have actually finished.
+- [Keep Working: Continuous Mode in Stride](http://localhost:1313/post/stride-continuous-mode/): Stride's new continuous mode keeps an agent working through the Ready column, waits for new tasks and for your review decisions instead of stopping, and picks up new work within seconds, without spending model turns while it waits.
+- [From Tasks to Programs: How Stride Organizes Work](http://localhost:1313/post/stride-hierarchy/): Tasks, Goals, Boards, Workspaces, Targets and Programs: how Stride organizes work from one task up to a launch across teams, with estimates from finished work.
 - [Why Your Agent Needs a Monorepo](http://localhost:1313/post/monorepo-for-agents/): Split frontend and backend repositories make AI agents build features in pieces. Why a monorepo and vertical slices fix it, and what to do if you can't move.
 - [Scaling the New Team](http://localhost:1313/post/scaling-the-new-team/): How to scale a small AI-driven team of one SME and two engineers: copy the team, and add a thin layer of Quality Lead, Developer Lead and Product Owner.
 - [The Product Team: How does AI change the structure of a larger product organization?](http://localhost:1313/post/the-product-team/): How AI changes a larger product organization: fewer and smaller teams, specialists as platforms, lighter coordination and experiment-led leadership.

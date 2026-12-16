@@ -10,9 +10,30 @@
 		
 		
 		
-			<lastBuildDate>Tue, 01 Dec 2026 09:00:00 -0500</lastBuildDate>
+			<lastBuildDate>Wed, 16 Dec 2026 08:00:00 -0500</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Stride for iPhone and iPad: Keep Your Agents Working From Anywhere</title>
+				<link>http://localhost:1313/post/stride-ios-app/</link>
+				<pubDate>Wed, 16 Dec 2026 08:00:00 -0500</pubDate>
+				<guid>http://localhost:1313/post/stride-ios-app/</guid>
+				<description>&lt;p&gt;The Stride app for iPhone and iPad is in the App Store. For me this is the biggest release since Stride began, because it changes where I need to be for my agents to keep working.&lt;/p&gt;&#xA;&lt;p&gt;A &lt;a href=&#34;https://stridelikeaboss.com&#34;&gt;Stride&lt;/a&gt; agent doesn&amp;rsquo;t need much from me. It claims a task, builds it, runs the project&amp;rsquo;s checks, has its work reviewed and completes it. With &lt;a href=&#34;http://localhost:1313/post/stride-continuous-mode/&#34;&gt;continuous mode&lt;/a&gt;, it doesn&amp;rsquo;t even stop when the Ready column is empty or a task needs my review. It waits, and picks up again within seconds of me adding a task, and within a minute of me deciding a review.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Decide How Long Archived Tasks Stay, and Hold What a Matter Needs</title>
+				<link>http://localhost:1313/post/retention-and-legal-holds/</link>
+				<pubDate>Thu, 10 Dec 2026 09:00:00 -0500</pubDate>
+				<guid>http://localhost:1313/post/retention-and-legal-holds/</guid>
+				<description>&lt;p&gt;&lt;em&gt;Archived task retention and legal holds are part of every Organization.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Every team ends up with a long tail of archived tasks. Some companies want to keep all of them forever. Others have a policy that says project records go after a year, and they need a tool that actually follows it. Then, now and then, a lawyer calls and says &amp;ldquo;keep everything about this project until we tell you otherwise&amp;rdquo;, and the policy has to stop for that work while it carries on for everything else.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Keep Working: Continuous Mode in Stride</title>
+				<link>http://localhost:1313/post/stride-continuous-mode/</link>
+				<pubDate>Thu, 03 Dec 2026 09:00:00 -0500</pubDate>
+				<guid>http://localhost:1313/post/stride-continuous-mode/</guid>
+				<description>&lt;p&gt;Until now, a &lt;a href=&#34;https://stridelikeaboss.com&#34;&gt;Stride&lt;/a&gt; agent worked the way I worked with it: I asked it to work the next task, it claimed one, built it, had it reviewed and completed it, and then moved on to the next. That loop already ran without asking me anything between tasks. But it stopped in two places.&lt;/p&gt;&#xA;&lt;p&gt;It stopped when the Ready column was empty. If I added a new task ten minutes later, nothing happened until I went back to the terminal and asked the agent to carry on.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>From Tasks to Programs: How Stride Organizes Work</title>
 				<link>http://localhost:1313/post/stride-hierarchy/</link>
